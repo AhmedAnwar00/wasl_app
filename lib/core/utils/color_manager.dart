@@ -26,4 +26,5 @@ class ColorsManager{
   static const Color  lessBlack = Color.fromRGBO(26, 32, 44, 1);
   static const Color purple  = Color.fromRGBO(196, 0, 245, 1);
   static const Color lightPurple  = Color.fromRGBO(249, 226, 255, 1);
+  static const Color moreOrange  = Color.fromRGBO(225, 113, 0, 1);
 }

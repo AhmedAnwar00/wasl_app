@@ -11,7 +11,6 @@ class SecondStatsWidgets extends StatelessWidget {
     return Row(
       children: [
 
-        /// كارت 1
         Expanded(
           child: _buildCard(
             number: "3",
@@ -19,7 +18,6 @@ class SecondStatsWidgets extends StatelessWidget {
           ),
         ),
 
-        /// كارت 2
         Expanded(
           child: _buildCard(
             number: "3",
@@ -27,7 +25,6 @@ class SecondStatsWidgets extends StatelessWidget {
           ),
         ),
 
-        /// كارت 3
         Expanded(
           child: _buildCard(
             number: "1",
@@ -53,7 +50,6 @@ class SecondStatsWidgets extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
 
-          /// الرقم
           Text(
             number,
             style: TxtStyle.size18weight700Black,
@@ -61,7 +57,6 @@ class SecondStatsWidgets extends StatelessWidget {
 
           const SizedBox(height: 6),
 
-          /// النص
           Text(
             title,
             textAlign: TextAlign.center,

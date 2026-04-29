@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:wasl_app/features/home/presentation/screen/home_page.dart';
 
+import '../../features/orders/presesntation/screen/my_order.dart';
 import '../../features/payment/presentation/screens/payment_start.dart';
 import '../../features/profile/presentation/screen/profile_screen.dart';
 import '../../features/suppliers/presentation/screen/suppliers_screen.dart';
@@ -19,7 +20,6 @@ class _NavBarState extends State<NavBar> {
 
   late int _selectedIndex;
 
-  /// 👇 لكل تاب Navigator خاص بيه
   final List<GlobalKey<NavigatorState>> _navigatorKeys = [
     GlobalKey<NavigatorState>(),
     GlobalKey<NavigatorState>(),
@@ -33,7 +33,6 @@ class _NavBarState extends State<NavBar> {
     _selectedIndex = widget.initialIndex;
   }
 
-  /// 🔥 كل Tab ليه Navigator
   Widget _buildTabNavigator(int index, Widget child) {
     return Navigator(
       key: _navigatorKeys[index],
@@ -45,15 +44,13 @@ class _NavBarState extends State<NavBar> {
     );
   }
 
-  /// 👇 الصفحات
   List<Widget> get _pages => [
     _buildTabNavigator(0, const ProfileScreen()),
-    _buildTabNavigator(1, const payment_start()),
+    _buildTabNavigator(1, const MyOrder()),
     _buildTabNavigator(2, const SuppliersScreen()),
     _buildTabNavigator(3, const HomePage()),
   ];
 
-  /// 👇 لو عايز تخفي الـ NavBar في صفحات معينة
   bool _showNavBar(BuildContext context) {
     final route = ModalRoute.of(context);
     return route?.settings.name != "hideNav";
@@ -64,7 +61,6 @@ class _NavBarState extends State<NavBar> {
     return Scaffold(
       backgroundColor: Colors.white,
 
-      /// 🔥 IndexedStack يحافظ على الصفحات
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,

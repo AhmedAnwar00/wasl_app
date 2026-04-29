@@ -23,13 +23,28 @@ class DioHelper {
   static String? get savedToken =>
       CacheHelper.getData(key: 'token');
 
+  static void removeToken() {
+    dio.options.headers.remove('Authorization');
+  }
+
+  static void _setToken(String? token) {
+    final usedToken = token ?? savedToken;
+
+    if (usedToken != null) {
+      dio.options.headers['Authorization'] =
+      'Bearer $usedToken';
+    } else {
+      dio.options.headers.remove('Authorization');
+    }
+  }
+
+  /// ================= GET =================
   static Future<Response> getData({
     required String url,
     Map<String, dynamic>? query,
     String? token,
   }) async {
-    dio.options.headers['Authorization'] =
-    'Bearer ${token ?? savedToken}';
+    _setToken(token);
 
     return await dio.get(
       url,
@@ -37,14 +52,14 @@ class DioHelper {
     );
   }
 
+  /// ================= POST =================
   static Future<Response> postData({
     required String url,
     dynamic data,
     Map<String, dynamic>? query,
     String? token,
   }) async {
-    dio.options.headers['Authorization'] =
-    'Bearer ${token ?? savedToken}';
+    _setToken(token);
 
     return await dio.post(
       url,
@@ -53,14 +68,14 @@ class DioHelper {
     );
   }
 
+  /// ================= PUT =================
   static Future<Response> putData({
     required String url,
     dynamic data,
     Map<String, dynamic>? query,
     String? token,
   }) async {
-    dio.options.headers['Authorization'] =
-    'Bearer ${token ?? savedToken}';
+    _setToken(token);
 
     return await dio.put(
       url,
@@ -69,14 +84,14 @@ class DioHelper {
     );
   }
 
+  /// ================= DELETE =================
   static Future<Response> deleteData({
     required String url,
     dynamic data,
     Map<String, dynamic>? query,
     String? token,
   }) async {
-    dio.options.headers['Authorization'] =
-    'Bearer ${token ?? savedToken}';
+    _setToken(token);
 
     return await dio.delete(
       url,

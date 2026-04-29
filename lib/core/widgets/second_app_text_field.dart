@@ -32,11 +32,9 @@ class _AppTxtFieldState extends State<secondAppTextField> {
         hintText: widget.hintTxt,
         hintStyle: TxtStyle.size14weight400grey,
 
-        /// لون الخلفية (أفتح شوية عشان يبان)
         filled: true,
         fillColor: Colors.white,
 
-        /// الشكل العادي
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
@@ -45,7 +43,6 @@ class _AppTxtFieldState extends State<secondAppTextField> {
           ),
         ),
 
-        /// لما تضغط عليه
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
@@ -54,7 +51,6 @@ class _AppTxtFieldState extends State<secondAppTextField> {
           ),
         ),
 
-        /// error (احترافي)
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(

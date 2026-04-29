@@ -214,6 +214,24 @@ class TxtStyle{
     fontWeight: FontWeight.w600,
     color:ColorsManager.lessBlack,
   );
+  static TextStyle size14weight400White =TextStyle(
+    fontSize: 14,
+    fontFamily: "regular",
+    fontWeight: FontWeight.w400,
+    color:ColorsManager.white,
+  );
+  static TextStyle size14weight700Red =TextStyle(
+    fontSize: 14,
+    fontFamily: "bold",
+    fontWeight: FontWeight.w700,
+    color:ColorsManager.red,
+  );
+  static TextStyle size12weight400Orange =TextStyle(
+    fontSize: 12,
+    fontFamily: "regular",
+    fontWeight: FontWeight.w400,
+    color:ColorsManager.moreOrange,
+  );
 
 
 

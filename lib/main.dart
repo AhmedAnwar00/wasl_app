@@ -9,6 +9,13 @@ import 'package:wasl_app/second_features/products/presentation/screens/product_u
 import 'package:wasl_app/second_features/products/presentation/screens/success_product_adding.dart';
 import 'package:wasl_app/second_features/second_auth/login/presentation/screen/second_login_screen.dart';
 import 'package:wasl_app/second_features/second_auth/second_register/presentation/screen/second_register_screen.dart';
+import 'package:wasl_app/second_features/second_orders/data/order_details_model.dart';
+import 'package:wasl_app/second_features/second_orders/presentation/screens/merchant_data.dart';
+import 'package:wasl_app/second_features/second_orders/presentation/screens/payment_pending.dart';
+import 'package:wasl_app/second_features/second_orders/presentation/screens/price_show.dart';
+import 'package:wasl_app/second_features/second_orders/presentation/screens/second_my_orders.dart';
+import 'package:wasl_app/second_features/second_orders/presentation/screens/success_product_submit.dart';
+import 'package:wasl_app/second_features/second_profile/presentation/screens/second_profile.dart';
 import 'core/widgets/nav_bar.dart';
 import 'features/auth/link_send/presentation/screen/link_send.dart';
 import 'features/auth/log_in/presentation/screen/log_in_screen.dart';
@@ -35,6 +42,7 @@ void main() async {
 
   await CacheHelper.init();
   DioHelper.init();
+  await CacheHelper.clearData();
 
   runApp(const MyApp());
 }
@@ -50,7 +58,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: ColorsManager.backGround,
       ),
-      home: SecondLoginScreen(),
+      home: SplashScreen(),
     );
   }
 }

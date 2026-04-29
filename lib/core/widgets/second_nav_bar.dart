@@ -5,6 +5,9 @@ import 'package:wasl_app/second_features/products/presentation/screens/my_produc
 
 import '../../features/payment/presentation/screens/payment_start.dart';
 import '../../features/profile/presentation/screen/profile_screen.dart';
+import '../../second_features/second_orders/presentation/screens/merchant_data.dart';
+import '../../second_features/second_orders/presentation/screens/second_my_orders.dart';
+import '../../second_features/second_profile/presentation/screens/second_profile.dart';
 
 class SecondNavBar extends StatefulWidget {
   final int initialIndex;
@@ -33,7 +36,6 @@ class _SecondNavBarState extends State<SecondNavBar> {
     _selectedIndex = widget.initialIndex;
   }
 
-  /// 🔥 كل Tab ليه Navigator
   Widget _buildTabNavigator(int index, Widget child) {
     return Navigator(
       key: _navigatorKeys[index],
@@ -45,15 +47,13 @@ class _SecondNavBarState extends State<SecondNavBar> {
     );
   }
 
-  /// 👇 الصفحات
   List<Widget> get _pages => [
-    _buildTabNavigator(0, const ProfileScreen()),
-    _buildTabNavigator(1, const payment_start()),
+    _buildTabNavigator(0, const SecondProfile ()),
+    _buildTabNavigator(1, const SecondMyOrders()),
     _buildTabNavigator(2, const MyProducts()),
     _buildTabNavigator(3, const HomeScreen()),
   ];
 
-  /// 👇 لو عايز تخفي الـ NavBar في صفحات معينة
   bool _showNavBar(BuildContext context) {
     final route = ModalRoute.of(context);
     return route?.settings.name != "hideNav";
@@ -64,13 +64,11 @@ class _SecondNavBarState extends State<SecondNavBar> {
     return Scaffold(
       backgroundColor: Colors.white,
 
-      /// 🔥 IndexedStack يحافظ على الصفحات
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
       ),
 
-      /// 🔽 Bottom Nav
       bottomNavigationBar: _showNavBar(context)
           ? Container(
         decoration: BoxDecoration(
@@ -98,7 +96,6 @@ class _SecondNavBarState extends State<SecondNavBar> {
 
               tabs: [
 
-                /// حسابي
                 GButton(
                   icon: Icons.circle,
                   iconColor: Colors.transparent,
@@ -112,7 +109,6 @@ class _SecondNavBarState extends State<SecondNavBar> {
                   text: 'حسابي',
                 ),
 
-                /// الطلبات
                 GButton(
                   icon: Icons.circle,
                   iconColor: Colors.transparent,
@@ -126,7 +122,6 @@ class _SecondNavBarState extends State<SecondNavBar> {
                   text: 'الطلبات',
                 ),
 
-                /// الموردين
                 GButton(
                   icon: Icons.circle,
                   iconColor: Colors.transparent,
@@ -140,7 +135,6 @@ class _SecondNavBarState extends State<SecondNavBar> {
                   text: 'المنتجات',
                 ),
 
-                /// الرئيسية
                 GButton(
                   icon: Icons.circle,
                   iconColor: Colors.transparent,

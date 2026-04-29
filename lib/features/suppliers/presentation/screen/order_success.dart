@@ -7,37 +7,53 @@ import '../../../home/presentation/screen/home_page.dart';
 import 'order_details.dart';
 
 class OrderSuccess extends StatelessWidget {
-  const OrderSuccess({super.key});
+  final Map<String, dynamic> orderData;
+
+  const OrderSuccess({
+    super.key,
+    required this.orderData,
+  });
 
   @override
   Widget build(BuildContext context) {
+
+    /// 🔥 استخراج البيانات بشكل آمن
+    final orderNumber = orderData["orderNumber"] ?? "----";
+    final status = orderData["status"] ?? "Pending";
+    final createdAt = orderData["createdAt"] ?? "";
+
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 170),
         child: Column(
           children: [
-             Image.asset("assets/icons/ok.png",
-             color: ColorsManager.green,
-             ),
 
-             SizedBox(height: 16),
-             Text(
+            /// ✅ أيقونة النجاح
+            Image.asset(
+              "assets/icons/ok.png",
+              color: ColorsManager.green,
+            ),
+
+            const SizedBox(height: 16),
+
+            /// العنوان
+            Text(
               "تم إرسال الطلب بنجاح",
               style: TxtStyle.size26weight400blue,
             ),
 
-             SizedBox(height: 8),
+            const SizedBox(height: 8),
 
             /// الوصف
-             Text(
+            Text(
               "تم إرسال طلبك إلى المورد وسيتم مراجعته قريبًا",
               textAlign: TextAlign.center,
-              style: TxtStyle.size14weight400grey
+              style: TxtStyle.size14weight400grey,
             ),
 
-             SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-            /// كارت الطلب
+            /// 🟦 كارت الطلب
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -54,23 +70,22 @@ class OrderSuccess extends StatelessWidget {
                     children: [
                       Text(
                         "رقم الطلب",
-                        style: TxtStyle.size18weight400Blue
+                        style: TxtStyle.size18weight400Blue,
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       Text(
-                        "HGO-356",
-                        style: TxtStyle.size18weight700Blue
+                        orderNumber,
+                        style: TxtStyle.size18weight700Blue,
                       ),
                     ],
                   ),
 
-                   Divider(height: 25),
+                  const Divider(height: 25),
 
                   /// الحالة
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -80,25 +95,24 @@ class OrderSuccess extends StatelessWidget {
                           color: ColorsManager.orange,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child:  Text(
-                          "قيد المراجعة",
-                          style: TxtStyle.size12weight400Red
+                        child: Text(
+                          status,
+                          style: TxtStyle.size12weight400Red,
                         ),
                       ),
-
-                       Text(
+                      Text(
                         "الحالة",
                         style: TxtStyle.size16weight400black,
                       ),
                     ],
                   ),
 
-                   SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
                   /// التاريخ
-                   Text(
-                    "السبت 7 مارس، 2026 - 23:12",
-                    style: TextStyle(
+                  Text(
+                    createdAt,
+                    style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 12,
                     ),
@@ -106,23 +120,42 @@ class OrderSuccess extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 22),
-            InkWell(onTap: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context)=> OrderDetails()));
 
-            },
-                child: AppButton(buttonText: "عرض تفاصيل الطلب")),
-            SizedBox(
-              height: 24,
+            const SizedBox(height: 22),
+
+            /// 🔥 زر التفاصيل
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => OrderDetails(
+                      orderData: orderData,
+                    ),
+                  ),
+                );
+              },
+              child: AppButton(buttonText: "عرض تفاصيل الطلب"),
             ),
-            InkWell(onTap: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context)=> HomePage()));
 
-            },
-              child: Text("العودة للرئيسية",
-              style: TxtStyle.size16weight700Blue,
+            const SizedBox(height: 24),
+
+            /// 🔙 رجوع للرئيسية
+            InkWell(
+              onTap: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => HomePage(),
+                  ),
+                      (route) => false,
+                );
+              },
+              child: Text(
+                "العودة للرئيسية",
+                style: TxtStyle.size16weight700Blue,
               ),
-            )
+            ),
           ],
         ),
       ),
